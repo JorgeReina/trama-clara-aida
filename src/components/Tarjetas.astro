@@ -1,0 +1,8 @@
+---
+const {items}=Astro.props
+---
+<div class="cards">
+  {items.map((item,i)=><a href={item.path||item.key+'.html'}>
+    <small>{item.label||'Guía 0'+(i+1)} ↗</small><h3>{item.title}</h3><p>{item.desc}</p>
+  </a>)}
+</div>

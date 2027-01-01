@@ -1,0 +1,7 @@
+---
+const {site,label,title,desc}=Astro.props
+---
+<header class="hero">
+  <div><span class="tag">{label}</span><h1>{title}</h1><p>{desc}</p></div>
+  <div class="art" set:html={site.svg}/>
+</header>

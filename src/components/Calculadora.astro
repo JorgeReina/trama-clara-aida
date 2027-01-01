@@ -1,0 +1,23 @@
+---
+const {site:s}=Astro.props
+---
+<section class="work" id="calcular" aria-label="Calculadora">
+  <form>
+    <h2>Tu proyecto</h2><p class="hint">{s.hint}</p>
+    <div class="fields">
+      {s.fields.map(([label,value,min,max,step])=>
+        <label>{label}{value!==undefined?
+          <input type="number" inputmode={step?'numeric':'decimal'} value={value} min={min} max={max} step={step||0.01} required/>:
+          <select><option value="3">3:1 · tres por pulgada</option><option value="2">2:1 · dos por pulgada</option><option value="0">Ambos disponibles</option></select>}
+        </label>
+      )}
+    </div>
+    <div class="actions"><button class="button">Calcular ↓</button><button type="reset">Restaurar ejemplo</button></div>
+  </form>
+  <div class="result">
+    <small>{s.label}</small><output tabindex="-1" aria-live="polite" aria-atomic="true"></output>
+    <noscript>Activa JavaScript para personalizar el cálculo. Puedes consultar el ejemplo y las tablas sin activarlo.</noscript>
+    <button id="print" type="button">Imprimir ficha</button>
+  </div>
+</section>
+<script is:inline src="calculo.js"></script>
