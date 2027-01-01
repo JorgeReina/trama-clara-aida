@@ -1,0 +1,71 @@
+---
+import Taller from '../layouts/Taller.astro'
+import Hero from '../components/Hero.astro'
+import Tarjetas from '../components/Tarjetas.astro'
+import Calculadora from '../components/Calculadora.astro'
+import {site} from '../datos.mjs'
+export function getStaticPaths(){
+  return site.pages.map(page=>({params:{page},props:{site}}))
+}
+const {site:s}=Astro.props
+const {page}=Astro.params
+const guide=s.guides.find(g=>g.key===page)
+const other=s.guides.find(g=>g.key!==page)
+const post=s.posts.find(p=>'blog-'+p.key===page)
+const meta=guide||post||({
+  index:s,
+  blog:{title:'Blog de '+s.category.toLowerCase(),desc:'Proyectos resueltos y consejos de taller para aplicar la calculadora.'},
+  metodo:{title:'Método y privacidad',desc:'Cómo se calculan los resultados y qué ocurre con las medidas introducidas.'}
+})[page]
+---
+<Taller site={s} page={page} title={meta.title} desc={meta.desc} kind={page==='blog'?'CollectionPage':'WebPage'}>
+  {page==='index'&&<>
+    <Hero site={s} label={s.category} title={s.headline} desc={s.desc}/>
+    <Calculadora site={s}/>
+    <div class="reading">
+      <h2>Cómo se calcula</h2><p set:html={s.method}/>
+      <div class="box"><h3>Ejemplo resuelto</h3><p>{s.example}</p></div>
+    </div>
+    <section class="section" id="guias">
+      <span class="tag">Aprende la técnica</span><h2>Guías prácticas</h2><Tarjetas items={s.guides}/>
+    </section>
+    <section class="reading" id="dudas">
+      <h2>Preguntas frecuentes</h2>
+      {s.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
+    <section class="section">
+      <h2>En el blog</h2><Tarjetas items={s.posts.slice(0,2)}/><a href="blog.html">Todos los artículos →</a>
+    </section>
+  </>}
+  {guide&&<>
+    <Hero site={s} label="Guía práctica" title={guide.title} desc={guide.desc}/>
+    <article class="reading">
+      <h2>{guide.first}</h2><p>{guide.one}</p>
+      <Fragment set:html={guide.table}/>
+      <h2>{guide.second}</h2><p>{guide.two}</p>
+      <div class="box"><h2>En la práctica</h2><p>{guide.example}</p><p><a class="button" href="index.html#calcular">Abrir la calculadora →</a></p></div>
+      <p set:html={s.method}/>
+      {other&&<a href={other.key+'.html'}>{other.title} →</a>}
+    </article>
+  </>}
+  {page==='blog'&&<>
+    <Hero site={s} label="Blog" title="Cuaderno de taller" desc="Proyectos resueltos paso a paso. Cada ejemplo se puede adaptar a tus medidas."/>
+    <Tarjetas items={s.posts}/>
+    <p><a class="button" href="index.html#calcular">Abrir la calculadora →</a></p>
+  </>}
+  {post&&<>
+    <Hero site={s} label={'Blog · '+post.label} title={post.title} desc={post.desc}/>
+    <article class="reading">
+      {post.blocks.map(block=>block.startsWith('## ')?<h2>{block.slice(3)}</h2>:<p>{block}</p>)}
+      <div class="box"><h2>Prueba con tus medidas</h2><p><a class="button" href="index.html#calcular">Abrir la calculadora →</a></p></div>
+      <a href="blog.html">← Todos los artículos</a>
+    </article>
+    <Tarjetas items={s.guides}/>
+  </>}
+  {page==='metodo'&&<article class="reading">
+    <h1>Método y privacidad</h1><h2>Criterio de cálculo</h2><p set:html={s.method}/>
+    <p>{s.hint} Usa los resultados como orientación y confirma las medidas con una muestra física.</p>
+    <h2>Datos del proyecto</h2><p>El cálculo se realiza en tu navegador. Esta versión no envía las medidas a ningún servidor ni usa cookies, analítica, anuncios o enlaces de afiliación. Al imprimir se abre el diálogo de tu dispositivo. Los enlaces a fuentes externas llevan a sitios con sus propias condiciones.</p>
+    <p><a class="button" href="index.html#calcular">Abrir la calculadora →</a></p>
+  </article>}
+</Taller>

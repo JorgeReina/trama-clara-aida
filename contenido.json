@@ -1,0 +1,85 @@
+{
+  "slug": "aida",
+  "name": "Trama Clara",
+  "mark": "✣",
+  "category": "Punto de cruz · taller de bordado",
+  "title": "Calculadora de tela Aida en cm y abertura del marco para punto de cruz",
+  "headline": "Del esquema al marco",
+  "desc": "Convierte tus cruces en centímetros y calcula el corte de tela Aida y la abertura visible del paspartú.",
+  "hint": "Una cruz por cuadro. Introduce las medidas en puntos del diseño completo. Ambos márgenes se miden desde el bordado.",
+  "label": "Medidas de montaje",
+  "method": "En Aida, el count indica cuadros por pulgada. Multiplicamos cada dimensión en cruces por 2,54 y dividimos por el count. Sumamos dos veces el margen de tela para el corte y dos veces el borde visible para el hueco, siempre desde el bordado. Redondeamos las dos medidas de montaje hacia arriba al centímetro.",
+  "example": "Un diseño de 140 × 210 cruces sobre Aida 14 ocupa 25,4 × 38,1 cm. Con 5 cm de margen y 2 cm de borde visible por lado, corta 36 × 49 cm y pide una abertura de 30 × 43 cm. Quedan 3 cm de tela a cada lado para fijar.",
+  "faq": [
+    [
+      "¿El resultado indica el tamaño exterior del marco?",
+      "Es la abertura visible del paspartú. El exterior depende de la anchura del paspartú, la moldura y el rebaje. Confirma la abertura útil antes de comprar."
+    ],
+    [
+      "¿Me sirve para lino sobre dos hilos?",
+      "Calcula primero las cruces efectivas por pulgada. En un lino de 28 hilos trabajado sobre dos, serían 14 cruces por pulgada si la trama es uniforme."
+    ],
+    [
+      "¿Qué pasa si el tejido encoge?",
+      "La fórmula utiliza la densidad introducida. Si vas a lavar la tela, sigue las instrucciones textiles y comprueba la densidad en una muestra ya seca antes de cortar."
+    ]
+  ],
+  "guides": [
+    {
+      "key": "elegir-count",
+      "title": "Aida 11, 14, 16 o 18 ct en centímetros",
+      "desc": "Compara el mismo esquema en cuatro telas y comprueba la densidad real.",
+      "first": "Lee la etiqueta en sus unidades",
+      "one": "Una Aida de 14 cuadros por pulgada tiene unos 5,51 cuadros por centímetro. La etiqueta puede indicar 5,5 puntos por centímetro. Para usar la calculadora multiplica esa cifra por 2,54 o utiliza el count nominal de la tela.",
+      "second": "Comprueba una muestra",
+      "two": "Cuenta cuadros completos en 10 cm sin tensar la tela. Divide entre diez y multiplica por 2,54. Repite en vertical. Si hay una diferencia apreciable, calcula cada eje con su propia densidad y revisa que el dibujo conserve sus proporciones.",
+      "example": "Un esquema de 140 cruces de ancho mide 25,4 cm en Aida 14 y unos 19,76 cm en Aida 18. El dibujo mantiene sus puntos aunque cambie el tamaño terminado.",
+      "table": "<table><caption>Un diseño de 140 × 210 cruces</caption><thead><tr><th scope=\"col\">Aida</th><th scope=\"col\">Bordado aprox. (cm)</th><th scope=\"col\">Corte con 5 cm por lado</th></tr></thead><tbody><tr><td>11 ct</td><td>32,33 × 48,49</td><td>43 × 59 cm</td></tr><tr><td>14 ct</td><td>25,4 × 38,1</td><td>36 × 49 cm</td></tr><tr><td>16 ct</td><td>22,23 × 33,34</td><td>33 × 44 cm</td></tr><tr><td>18 ct</td><td>19,76 × 29,63</td><td>30 × 40 cm</td></tr></tbody></table>"
+    },
+    {
+      "key": "enmarcar-bordado",
+      "title": "Cómo medir el paspartú para punto de cruz",
+      "desc": "Separa abertura visible, margen de montaje y dimensiones exteriores.",
+      "first": "Dibuja el hueco en papel",
+      "one": "Mide la zona bordada una vez terminada. Recorta una ventana de papel con el ancho y alto que quieres mostrar. Centra la ventana y comprueba que las puntadas más alejadas, incluida la firma, tienen suficiente aire.",
+      "second": "Reserva tela para sujetar",
+      "two": "Resta la abertura del tamaño de la tela y divide cada diferencia por dos. El valor menor limita el montaje. Pregunta al taller cuánta tela necesita para tensar sobre el soporte antes de recortar los bordes.",
+      "example": "Con una pieza de 36 × 49 cm y abertura de 30 × 43 cm quedan 3 cm en los cuatro lados. Si necesitas 4 cm para sujetar, conserva al menos 38 × 51 cm de tela.",
+      "table": ""
+    }
+  ],
+  "fields": [
+    [
+      "Puntos de ancho",
+      140,
+      1,
+      10000,
+      1
+    ],
+    [
+      "Puntos de alto",
+      210,
+      1,
+      10000,
+      1
+    ],
+    [
+      "Count (puntos/pulgada)",
+      14,
+      5,
+      40
+    ],
+    [
+      "Tela extra por lado (cm)",
+      5,
+      0,
+      50
+    ],
+    [
+      "Borde visible por lado (cm)",
+      2,
+      0,
+      50
+    ]
+  ]
+}
